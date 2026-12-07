@@ -2,7 +2,7 @@
 
 # Reel → Repo: a Claude Code skill that turns a link into a published case study
 
-I paste a reel link (or an article, or a one-line idea) and type `/research`. A [Claude Code](https://claude.com/claude-code) skill then watches the reel, checks its claims, researches the topic, writes and runs code, draws the diagrams and a cover, and publishes everything as its own GitHub repo. There are no buttons and no API keys, and a run costs nothing. I don't touch it in between.
+I paste a reel link (or an article, or a one-line idea) and type `/research`. A [Claude Code](https://claude.com/claude-code) skill then watches the reel and checks its claims against real sources. It writes and runs code, draws the diagrams and a cover, and publishes the whole thing as its own GitHub repo. There are no buttons or API keys. A run costs nothing. I don't touch it in between.
 
 Built October 13, 2026, with a Claude Code skill, the Python standard library, yt-dlp, ffmpeg, local Whisper and the GitHub CLI.
 
@@ -37,7 +37,7 @@ flowchart LR
     G --> C["Clean up<br/>temp files deleted"]
 ```
 
-The skill itself is one instruction file ([`SKILL.md`](skill/research/SKILL.md)) describing the process, plus a few small Python scripts for the mechanical steps. Claude handles the judgment calls: what the reel is really claiming, which angle fits, what to look up, and which code is worth writing.
+The skill itself is one instruction file ([`SKILL.md`](skill/research/SKILL.md)) describing the process, plus a few small Python scripts for the mechanical steps. Claude handles the judgment calls, like what the reel is really claiming and which code is worth writing.
 
 ## How it watches a reel
 
@@ -54,7 +54,7 @@ flowchart LR
     W --> T
 ```
 
-The contact sheets are how it picked up the on-screen loss table, the cold-storage numbers, the company logos and a consultancy quote in the demo reel. None of that was in the caption.
+The contact sheets are how it picked up the on-screen loss table and the cold-storage numbers in the demo reel, along with a consultancy quote. None of that was in the caption.
 
 | Script | Job |
 |---|---|
@@ -100,7 +100,7 @@ Settings live in `~/.config/research-drop/env` (public or private repos, where l
 
 ## Cost and footprint
 
-Runs are free. With no API keys involved, the only cost is disk: the permanent install is about 125 MB (gh, yt-dlp and ffmpeg in `~/.local/bin`). Each run writes about 400 MB of temporary files, meaning the video, the frames and the Whisper install, and deletes every one of them once the repo is published. A reel takes about 10 minutes, of which transcription is around 3, running in the background while the research happens.
+Runs are free. With no API keys involved, the only cost is disk: the permanent install is about 125 MB (gh, yt-dlp and ffmpeg in `~/.local/bin`). Each run writes about 400 MB of temporary files (mostly the video, its frames and the Whisper model) and deletes every one of them once the repo is published. A reel takes about 10 minutes, of which transcription is around 3, running in the background while the research happens.
 
 ## Limits and safety
 
